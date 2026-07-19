@@ -1,0 +1,6 @@
+@TradingSimulator.Api_HostAddress = http://localhost:5174
+
+GET {{TradingSimulator.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
