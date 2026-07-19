@@ -11,4 +11,5 @@ public class AppDbContext : DbContext
     public DbSet<Stock> Stocks { get; set; }
     public DbSet<Holding> Holdings { get; set; }
     public DbSet<Transaction> Transactions { get; set; }
+    public DbSet<PriceAlert> PriceAlerts { get; set; }
 }

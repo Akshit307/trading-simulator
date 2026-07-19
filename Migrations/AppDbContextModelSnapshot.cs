@@ -51,6 +51,41 @@ namespace TradingSimulator.Api.Migrations
                     b.ToTable("Holdings");
                 });
 
+            modelBuilder.Entity("TradingSimulator.Api.Models.PriceAlert", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("StockId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("ThresholdPrice")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("Triggered")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StockId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PriceAlerts");
+                });
+
             modelBuilder.Entity("TradingSimulator.Api.Models.Stock", b =>
                 {
                     b.Property<int>("Id")
@@ -157,6 +192,25 @@ namespace TradingSimulator.Api.Migrations
 
                     b.HasOne("TradingSimulator.Api.Models.User", "User")
                         .WithMany("Holdings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Stock");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("TradingSimulator.Api.Models.PriceAlert", b =>
+                {
+                    b.HasOne("TradingSimulator.Api.Models.Stock", "Stock")
+                        .WithMany()
+                        .HasForeignKey("StockId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TradingSimulator.Api.Models.User", "User")
+                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
